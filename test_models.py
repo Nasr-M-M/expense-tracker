@@ -1,0 +1,14 @@
+from models import Expense
+
+
+def test_round_trip():
+    data = {"amount": 40.0, "category": "game", "description": "diablo", "date": "2026-09-25"}
+    expense = Expense.from_dict(data)
+    assert expense.to_dict() == data
+
+def test_format():
+    expense = Expense(40.0, "game", "diablo", "2026-09-25")
+
+    result = expense.format()
+
+    assert result == "game - diablo - 40.00 SAR - 2026-09-25"
