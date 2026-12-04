@@ -1,15 +1,12 @@
 from datetime import date
+from config import CURRENCY
 import math
 
-CURRENCY = "SAR"
 
 
 
 
 
-    
-
- 
 def format_expense(item):
     return f"{item['category']} - {item['description']} - {item['amount']:.2f} {CURRENCY} - {item['date']}"
 
