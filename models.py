@@ -1,11 +1,12 @@
 from config import CURRENCY
 
 class Expense:
-    def __init__(self, amount, category, description, date):
+    def __init__(self, amount, category, description, date, id=None):
         self.amount = amount
         self.category = category
         self.description = description
         self.date = date
+        self.id = id
 
     def format(self):
         return f"{self.category} - {self.description} - {self.amount:.2f} {CURRENCY} - {self.date}"
@@ -17,6 +18,7 @@ class Expense:
             data["category"],
             data["description"],
             data["date"],
+            data.get("id"),
         )
 
     def to_dict(self):
