@@ -1,3 +1,4 @@
+from config import CURRENCY
 import pytest
 from unittest.mock import patch
 from expenses import format_expense, get_amount, get_date, show_total , find_by_category, validate_amount, validate_text, validate_date
@@ -34,7 +35,7 @@ def test_format_expense():
     }
     result = format_expense(item)
     print(result)
-    assert result == "food - lunch - 60.00 SAR - 2026-09-28"
+    assert result == f"food - lunch - 60.00 {CURRENCY} - 2026-09-28"
 
 
 
