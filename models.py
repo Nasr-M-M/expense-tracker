@@ -1,3 +1,5 @@
+from config import CURRENCY
+
 class Expense:
     def __init__(self, amount, category, description, date):
         self.amount = amount
@@ -6,7 +8,7 @@ class Expense:
         self.date = date
 
     def format(self):
-        return f"{self.category} - {self.description} - {self.amount:.2f} SAR - {self.date}"
+        return f"{self.category} - {self.description} - {self.amount:.2f} {CURRENCY} - {self.date}"
 
     @staticmethod
     def from_dict(data):
