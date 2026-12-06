@@ -1,4 +1,5 @@
 import sqlite3
+from models import Expense
 DB_NAME = "expenses.db"
 ALLOWED_FIELDS = {"amount", "category", "description", "date"}
 
@@ -51,6 +52,9 @@ def get_all_expenses_db():
             "date": row[4],
         })
     return expenses
+
+def get_all_expense_objects():
+    return [Expense.from_dict(row) for row in get_all_expenses_db()]
 
 def get_expense_db(expense_id):
     conn = sqlite3.connect(DB_NAME)

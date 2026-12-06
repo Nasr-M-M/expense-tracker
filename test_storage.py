@@ -1,5 +1,7 @@
 import os
+import pytest
 import storage
+from models import Expense
 
 storage.DB_NAME = "test_expenses.db"
 
@@ -129,7 +131,6 @@ def test_update_full():
 
     os.remove("test_expenses.db")
 
-
 def test_get_expense():
     if os.path.exists("test_expenses.db"):
         os.remove("test_expenses.db")
@@ -150,3 +151,22 @@ def test_get_expense():
     assert storage.get_expense_db(9999) is None
 
     os.remove("test_expenses.db")
+
+def test_get_all_expense_objects():
+    if os.path.exists("test_expenses.db"):
+        os.remove("test_expenses.db")
+
+    storage.init_db()
+    storage.add_expense_db(
+        {"amount": 10.0, "category": "food", "description": "a", "date": "2026-09-28"}
+    )
+
+    result = storage.get_all_expense_objects()
+
+    assert len(result) == 1
+    assert isinstance(result[0], Expense)
+    assert result[0].category == "food"
+    assert result[0].id is not None
+
+    os.remove("test_expenses.db")
+
