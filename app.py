@@ -1,8 +1,9 @@
 from flask import Flask, render_template, request, redirect, abort
-from expenses import CURRENCY, show_total, validate_amount, validate_text, validate_date
+from expenses import CURRENCY, validate_amount, validate_text, validate_date
 from storage import (
-    find_by_category_objects, get_all_expense_objects, init_db, get_all_expenses_db, add_expense_db,
-    delete_expense_db, get_expense_db,update_expense_full_db,find_by_category_db
+    find_by_category_objects, get_all_expense_objects, init_db,
+    add_expense_db, delete_expense_db, get_expense_db,
+    update_expense_full_db,
 )
 
 app = Flask(__name__)
