@@ -134,6 +134,8 @@ def find_by_category_db(category):
         for r in rows
     ]
 
+def find_by_category_objects(category):
+    return [Expense.from_dict(row) for row in find_by_category_db(category)]
 
 if __name__ == "__main__":
     init_db()

@@ -170,3 +170,23 @@ def test_get_all_expense_objects():
 
     os.remove("test_expenses.db")
 
+
+def test_find_by_category_objects():
+    if os.path.exists("test_expenses.db"):
+        os.remove("test_expenses.db")
+
+    storage.init_db()
+    storage.add_expense_db(
+        {"amount": 10.0, "category": "food", "description": "a", "date": "2026-09-28"}
+    )
+    storage.add_expense_db(
+        {"amount": 20.0, "category": "game", "description": "playstation", "date": "2026-09-28"}
+    )
+
+    result = storage.find_by_category_objects("  FOOD ")
+
+    assert len(result) == 1
+    assert isinstance(result[0], Expense)
+    assert result[0].category == "food"
+
+    os.remove("test_expenses.db")

@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, abort
 from expenses import CURRENCY, show_total, validate_amount, validate_text, validate_date
 from storage import (
-    init_db, get_all_expenses_db, add_expense_db,
+    find_by_category_objects, get_all_expense_objects, init_db, get_all_expenses_db, add_expense_db,
     delete_expense_db, get_expense_db,update_expense_full_db,find_by_category_db
 )
 
@@ -16,10 +16,10 @@ def home():
 def expenses_page():
     category = request.args.get("category", "").strip()
     if category:
-        expenses = find_by_category_db(category)
+        expenses = find_by_category_objects(category)
     else:
-        expenses = get_all_expenses_db()
-    total = show_total(expenses)
+        expenses = get_all_expense_objects()
+    total = sum(item.amount for item in expenses)
     return render_template(
         "expenses.html",
         expenses=expenses,
@@ -27,6 +27,7 @@ def expenses_page():
         total=total,
         category=category,
     )
+    
 
 
 @app.route("/add", methods=["POST"])
