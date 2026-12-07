@@ -1,5 +1,4 @@
 import os
-import pytest
 import storage
 from models import Expense
 
