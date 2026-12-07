@@ -1,5 +1,7 @@
 import sqlite3
+
 from models import Expense
+
 DB_NAME = "expenses.db"
 ALLOWED_FIELDS = {"amount", "category", "description", "date"}
 

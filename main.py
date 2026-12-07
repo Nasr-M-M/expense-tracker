@@ -1,11 +1,20 @@
 from expenses import (
-    get_choice, add_expense, view_expenses, delete_expense,
-    show_total, search_by_category, edit_expense, CURRENCY
+    CURRENCY,
+    add_expense,
+    delete_expense,
+    edit_expense,
+    get_choice,
+    search_by_category,
+    show_total,
+    view_expenses,
 )
-from storage import init_db, get_all_expenses_db, add_expense_db, delete_expense_db, update_expense_db
-
-
-
+from storage import (
+    add_expense_db,
+    delete_expense_db,
+    get_all_expenses_db,
+    init_db,
+    update_expense_db,
+)
 
 if __name__ == "__main__":
 

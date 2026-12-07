@@ -1,5 +1,6 @@
 from config import CURRENCY
 
+
 class Expense:
     def __init__(self, amount, category, description, date, id=None):
         self.amount = amount

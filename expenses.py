@@ -1,10 +1,7 @@
-from datetime import date
-from config import CURRENCY
 import math
+from datetime import date
 
-
-
-
+from config import CURRENCY
 
 
 def format_expense(item):

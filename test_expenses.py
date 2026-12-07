@@ -1,8 +1,18 @@
-from config import CURRENCY
-import pytest
 from unittest.mock import patch
-from expenses import format_expense, get_amount, get_date, show_total , find_by_category, validate_amount, validate_text, validate_date
 
+import pytest
+
+from config import CURRENCY
+from expenses import (
+    find_by_category,
+    format_expense,
+    get_amount,
+    get_date,
+    show_total,
+    validate_amount,
+    validate_date,
+    validate_text,
+)
 
 
 def test_validate_amount():
