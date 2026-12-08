@@ -190,3 +190,29 @@ def test_find_by_category_objects():
     assert result[0].category == "food"
 
     os.remove("test_expenses.db")
+
+def test_get_all_expense_objects_sorted():
+    if os.path.exists("test_expenses.db"):
+        os.remove("test_expenses.db")
+
+    storage.init_db()
+    storage.add_expense_db(
+        {"amount": 10.0, "category": "food", "description": "a", "date": "2026-10-01"}
+    )
+    storage.add_expense_db(
+        {"amount": 20.0, "category": "game", "description": "playstation", "date": "2026-12-01"}
+    )
+    storage.add_expense_db(
+         {"amount": 20.0, "category": "game", "description": "playstation", "date": "2025-11-01"}
+    )
+
+    result = storage.get_all_expense_objects()
+
+    dates = [e.date for e in result]
+
+    assert dates == sorted(dates, reverse=True)
+    assert result[0].date == "2026-12-01"
+    assert result[1].date == "2026-10-01"
+    assert result[2].date == "2025-11-01"
+
+    os.remove("test_expenses.db")

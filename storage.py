@@ -56,7 +56,8 @@ def get_all_expenses_db():
     return expenses
 
 def get_all_expense_objects():
-    return [Expense.from_dict(row) for row in get_all_expenses_db()]
+    expenses = [Expense.from_dict(row) for row in get_all_expenses_db()]
+    return sorted(expenses, key=lambda e: e.date, reverse=True)
 
 def get_expense_db(expense_id):
     conn = sqlite3.connect(DB_NAME)
