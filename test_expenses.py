@@ -104,5 +104,4 @@ def test_find_by_category():
     result = find_by_category(expenses, "xyz")
     assert result == []
 
-
-
+    

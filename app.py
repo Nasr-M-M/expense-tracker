@@ -7,6 +7,7 @@ from storage import (
     find_by_category_objects,
     get_all_expense_objects,
     get_expense_db,
+    get_totals_by_category,
     init_db,
     update_expense_full_db,
 )
@@ -26,12 +27,14 @@ def expenses_page():
     else:
         expenses = get_all_expense_objects()
     total = sum(item.amount for item in expenses)
+    totals = get_totals_by_category()
     return render_template(
         "expenses.html",
         expenses=expenses,
         currency=CURRENCY,
         total=total,
         category=category,
+        totals=totals,
     )
     
 

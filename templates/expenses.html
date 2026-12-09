@@ -44,5 +44,18 @@
         {% endfor %}
     </table>
     <p>Total: {{ "%.2f"|format(total) }} {{ currency }}</p>
+     <h2>By category</h2>
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Total</th>
+        </tr>
+        {% for name, amount in totals %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ "%.2f"|format(amount) }} {{ currency }}</td>
+        </tr>
+        {% endfor %}
+    </table>
 </body>
 </html>
