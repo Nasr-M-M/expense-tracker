@@ -238,3 +238,25 @@ def test_get_totals_by_category():
 
     os.remove("test_expenses.db")
 
+def test_find_by_month_objects():
+    if os.path.exists("test_expenses.db"):
+        os.remove("test_expenses.db")
+
+    storage.init_db()
+    storage.add_expense_db(
+        {"amount": 10.0, "category": "food", "description": "a", "date": "2026-10-28"}
+    )
+    storage.add_expense_db(
+        {"amount": 5.0, "category": "  FOOD ", "description": "b", "date": "2026-10-15"}
+    )
+    storage.add_expense_db(
+        {"amount": 20.0, "category": "game", "description": "c", "date": "2026-11-01"}
+    )
+
+    result = storage.find_by_month_objects("2026-10")
+
+    assert [e.date for e in result] == ["2026-10-28", "2026-10-15"]
+    assert all(isinstance(e, Expense) for e in result)
+    assert storage.find_by_month_objects("2025-01") == []
+
+    os.remove("test_expenses.db")

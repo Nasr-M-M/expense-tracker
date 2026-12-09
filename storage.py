@@ -152,3 +152,19 @@ def find_by_category_db(category):
 def find_by_category_objects(category):
     return [Expense.from_dict(row) for row in find_by_category_db(category)]
 
+def find_by_month_objects(month):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT id, amount, category, description, date FROM expenses "
+        "WHERE date LIKE ? ORDER BY date DESC",
+        (month + "%",),
+    )
+    rows = cursor.fetchall()
+    conn.close()
+
+    return [
+        Expense(row[1], row[2], row[3], row[4], row[0])
+        for row in rows
+    ]
+
