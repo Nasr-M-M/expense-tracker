@@ -216,3 +216,25 @@ def test_get_all_expense_objects_sorted():
     assert result[2].date == "2025-11-01"
 
     os.remove("test_expenses.db")
+
+def test_get_totals_by_category():
+    if os.path.exists("test_expenses.db"):
+        os.remove("test_expenses.db")
+
+    storage.init_db()
+    storage.add_expense_db(
+        {"amount": 10.0, "category": "food", "description": "a", "date": "2026-09-28"}
+    )
+    storage.add_expense_db(
+        {"amount": 5.0, "category": "  FOOD ", "description": "b", "date": "2026-09-28"}
+    )
+    storage.add_expense_db(
+        {"amount": 20.0, "category": "game", "description": "c", "date": "2026-09-28"}
+    )
+
+    result = storage.get_totals_by_category()
+
+    assert result == [("game", 20.0), ("food", 15.0)]
+
+    os.remove("test_expenses.db")
+

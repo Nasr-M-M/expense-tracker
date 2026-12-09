@@ -59,6 +59,18 @@ def get_all_expense_objects():
     expenses = [Expense.from_dict(row) for row in get_all_expenses_db()]
     return sorted(expenses, key=lambda e: e.date, reverse=True)
 
+def get_totals_by_category():
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT LOWER(TRIM(category)), SUM(amount) FROM expenses "
+        "GROUP BY LOWER(TRIM(category)) ORDER BY SUM(amount) DESC"
+    )
+    rows = cursor.fetchall()
+    conn.close()
+
+    return [(category, total) for category, total in rows]
+
 def get_expense_db(expense_id):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
