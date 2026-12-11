@@ -260,3 +260,38 @@ def test_find_by_month_objects():
     assert storage.find_by_month_objects("2025-01") == []
 
     os.remove("test_expenses.db")
+
+def test_search_expenses():
+    if os.path.exists("test_expenses.db"):
+        os.remove("test_expenses.db")
+
+    storage.init_db()
+    storage.add_expense_db(
+        {"amount": 10.0, "category": "food", "description": "a", "date": "2026-10-05"}
+    )
+    storage.add_expense_db(
+        {"amount": 20.0, "category": "food", "description": "b", "date": "2026-11-05"}
+    )
+    storage.add_expense_db(
+        {"amount": 30.0, "category": "game", "description": "c", "date": "2026-10-20"}
+    )
+    storage.add_expense_db(
+        {"amount": 40.0, "category": "game", "description": "d", "date": "2026-11-20"}
+    )
+
+    result = storage.search_expenses()
+    assert [e.date for e in result] == ["2026-11-20", "2026-11-05", "2026-10-20", "2026-10-05"]
+
+    result = storage.search_expenses(category="food")
+    assert [e.date for e in result] == ["2026-11-05", "2026-10-05"]
+
+    result = storage.search_expenses(month="2026-10")
+    assert [e.date for e in result] == ["2026-10-20", "2026-10-05"]
+
+    result = storage.search_expenses(category="game", month="2026-11")
+    assert [e.date for e in result] == ["2026-11-20"]
+
+    result = storage.search_expenses(category="food", month="2025-01")
+    assert result == []
+    
+    os.remove("test_expenses.db")

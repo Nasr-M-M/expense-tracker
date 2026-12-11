@@ -168,3 +168,26 @@ def find_by_month_objects(month):
         for row in rows
     ]
 
+def search_expenses(category=None, month=None):
+    query = "SELECT id, amount, category, description, date FROM expenses"
+    conditions = []
+    params = []
+
+    if category:
+        conditions.append("LOWER(TRIM(category)) = LOWER(TRIM(?))")
+        params.append(category)
+    if month:
+        conditions.append("date LIKE ?")
+        params.append(month + "%")
+
+    if conditions:
+        query += " WHERE " + " AND ".join(conditions)
+    query += " ORDER BY date DESC"
+
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute(query, params)
+    rows = cursor.fetchall()
+    conn.close()
+
+    return [Expense(r[1], r[2], r[3], r[4], r[0]) for r in rows]
