@@ -9,6 +9,7 @@
     <h1>My Expenses</h1>
         <form method="get" action="/expenses">
         <input type="text" name="category" placeholder="Search by category" value="{{ category }}">
+        <input type="month" name="month" value="{{ month }}">
         <button type="submit">Search</button>
         <a href="/expenses">Clear</a>
     </form>

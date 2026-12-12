@@ -17,7 +17,6 @@ from storage import (
 )
 
 if __name__ == "__main__":
-
     init_db()
     expenses = get_all_expenses_db()
 
@@ -44,10 +43,9 @@ if __name__ == "__main__":
         elif choice == 5:
             search_by_category(expenses)
         elif choice == 6:
-             result = edit_expense(expenses)
-             if result:
+            result = edit_expense(expenses)
+            if result:
                 expense_id, field, new_value = result
                 update_expense_db(expense_id, field, new_value)
 
-        
         choice = get_choice()

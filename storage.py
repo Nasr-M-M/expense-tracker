@@ -5,6 +5,7 @@ from models import Expense
 DB_NAME = "expenses.db"
 ALLOWED_FIELDS = {"amount", "category", "description", "date"}
 
+
 def init_db():
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
@@ -46,18 +47,17 @@ def get_all_expenses_db():
 
     expenses = []
     for row in rows:
-        expenses.append({
-            "id": row[0],
-            "amount": row[1],
-            "category": row[2],
-            "description": row[3],
-            "date": row[4],
-        })
+        expenses.append(
+            {
+                "id": row[0],
+                "amount": row[1],
+                "category": row[2],
+                "description": row[3],
+                "date": row[4],
+            }
+        )
     return expenses
 
-def get_all_expense_objects():
-    expenses = [Expense.from_dict(row) for row in get_all_expenses_db()]
-    return sorted(expenses, key=lambda e: e.date, reverse=True)
 
 def get_totals_by_category():
     conn = sqlite3.connect(DB_NAME)
@@ -70,6 +70,7 @@ def get_totals_by_category():
     conn.close()
 
     return [(category, total) for category, total in rows]
+
 
 def get_expense_db(expense_id):
     conn = sqlite3.connect(DB_NAME)
@@ -92,15 +93,13 @@ def get_expense_db(expense_id):
         "date": row[4],
     }
 
+
 def delete_expense_db(expense_id):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     cursor.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
     conn.commit()
     conn.close()
-
-
-
 
 
 def update_expense_db(expense_id, field, new_value):
@@ -115,6 +114,7 @@ def update_expense_db(expense_id, field, new_value):
     )
     conn.commit()
     conn.close()
+
 
 def update_expense_full_db(expense_id, expense):
     conn = sqlite3.connect(DB_NAME)
@@ -133,6 +133,7 @@ def update_expense_full_db(expense_id, expense):
     conn.commit()
     conn.close()
 
+
 def find_by_category_db(category):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
@@ -145,28 +146,16 @@ def find_by_category_db(category):
     conn.close()
 
     return [
-        {"id": r[0], "amount": r[1], "category": r[2], "description": r[3], "date": r[4]}
+        {
+            "id": r[0],
+            "amount": r[1],
+            "category": r[2],
+            "description": r[3],
+            "date": r[4],
+        }
         for r in rows
     ]
 
-def find_by_category_objects(category):
-    return [Expense.from_dict(row) for row in find_by_category_db(category)]
-
-def find_by_month_objects(month):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute(
-        "SELECT id, amount, category, description, date FROM expenses "
-        "WHERE date LIKE ? ORDER BY date DESC",
-        (month + "%",),
-    )
-    rows = cursor.fetchall()
-    conn.close()
-
-    return [
-        Expense(row[1], row[2], row[3], row[4], row[0])
-        for row in rows
-    ]
 
 def search_expenses(category=None, month=None):
     query = "SELECT id, amount, category, description, date FROM expenses"

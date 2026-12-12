@@ -7,6 +7,7 @@ from config import CURRENCY
 def format_expense(item):
     return f"{item['category']} - {item['description']} - {item['amount']:.2f} {CURRENCY} - {item['date']}"
 
+
 def display_expenses(expenses):
     if not expenses:
         print("No expenses found.")
@@ -15,11 +16,13 @@ def display_expenses(expenses):
     for i, item in enumerate(expenses, start=1):
         print(f"{i}. {format_expense(item)}")
 
+
 def validate_amount(text):
     amount = float(text)
     if not (amount > 0 and math.isfinite(amount)):
         raise ValueError("Amount must be a positive number.")
     return amount
+
 
 def get_amount():
     while True:
@@ -28,10 +31,12 @@ def get_amount():
         except ValueError:
             print("Please enter a valid positive number.")
 
+
 def validate_text(text):
     if text.strip() == "":
         raise ValueError("This field cannot be empty.")
     return text
+
 
 def get_text(prompt):
     while True:
@@ -46,14 +51,12 @@ def add_expense(expenses):
     category = get_text("Category: ")
     description = get_text("Description: ")
 
-
-            
     entry = {
         "amount": amount,
         "category": category,
         "description": description,
-        "date": get_date() 
-        }
+        "date": get_date(),
+    }
 
     expenses.append(entry)
     return entry
@@ -64,8 +67,8 @@ def validate_date(text):
         return date.fromisoformat(text).isoformat()
     except ValueError:
         raise ValueError("Invalid date. Please use YYYY-MM-DD.")
- 
-    
+
+
 def get_date():
     while True:
         date_input = input("Date (press Enter for today): ")
@@ -78,6 +81,7 @@ def get_date():
         except ValueError:
             print("Invalid date. Please use YYYY-MM-DD.")
 
+
 def view_expenses(expenses):
     if expenses:
         if len(expenses) == 1:
@@ -86,8 +90,6 @@ def view_expenses(expenses):
             print(f"You have {len(expenses)} expenses.")
 
     display_expenses(expenses)
-
-
 
 
 def show_total(expenses):
@@ -106,7 +108,6 @@ def delete_expense(expenses):
         print(f"You have {len(expenses)} expense.")
     else:
         print(f"You have {len(expenses)} expenses.")
-
 
     while True:
         display_expenses(expenses)
@@ -159,7 +160,7 @@ def get_choice():
         print("5. Search by category")
         print("6. Edit expense")
         print("7. Exit")
-    
+
         try:
             choice = int(input("Choose: "))
             if 1 <= choice <= 7:
@@ -169,14 +170,14 @@ def get_choice():
         except ValueError:
             print("Please put a valid number.")
 
+
 def find_by_category(expenses, category):
     results = []
     for item in expenses:
         if item["category"].strip().lower() == category.strip().lower():
             results.append(item)
-    return results   
+    return results
 
-    
 
 def search_by_category(expenses):
     if not expenses:
@@ -248,17 +249,3 @@ def edit_expense(expenses):
 
         print("Expense updated successfully.")
         return expense["id"], field, expense[field]
-
-
-
-
-
-
-
-
-
-
-
-
-
-

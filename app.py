@@ -4,15 +4,15 @@ from expenses import CURRENCY, validate_amount, validate_date, validate_text
 from storage import (
     add_expense_db,
     delete_expense_db,
-    find_by_category_objects,
-    get_all_expense_objects,
     get_expense_db,
     get_totals_by_category,
     init_db,
+    search_expenses,
     update_expense_full_db,
 )
 
 app = Flask(__name__)
+
 
 @app.route("/")
 def home():
@@ -22,10 +22,9 @@ def home():
 @app.route("/expenses")
 def expenses_page():
     category = request.args.get("category", "").strip()
-    if category:
-        expenses = find_by_category_objects(category)
-    else:
-        expenses = get_all_expense_objects()
+    month = request.args.get("month", "").strip()
+
+    expenses = search_expenses(category=category, month=month)
     total = sum(item.amount for item in expenses)
     totals = get_totals_by_category()
     return render_template(
@@ -34,14 +33,14 @@ def expenses_page():
         currency=CURRENCY,
         total=total,
         category=category,
+        month=month,
         totals=totals,
     )
-    
 
 
 @app.route("/add", methods=["POST"])
 def add_page():
-    
+
     try:
         amount = validate_amount(request.form["amount"])
         category = validate_text(request.form["category"])
@@ -49,7 +48,6 @@ def add_page():
         date = validate_date(request.form["date"])
     except ValueError as error:
         return f"Invalid input: {error}", 400
-
 
     expense = {
         "amount": amount,
@@ -61,10 +59,12 @@ def add_page():
 
     return redirect("/expenses")
 
+
 @app.route("/delete/<int:expense_id>", methods=["POST"])
 def delete_page(expense_id):
     delete_expense_db(expense_id)
     return redirect("/expenses")
+
 
 @app.route("/edit/<int:expense_id>", methods=["GET", "POST"])
 def edit_page(expense_id):
@@ -93,6 +93,7 @@ def edit_page(expense_id):
         return redirect("/expenses")
 
     return render_template("edit.html", expense=expense)
+
 
 if __name__ == "__main__":
     init_db()
