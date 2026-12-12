@@ -42,6 +42,10 @@
                 </form>
             </td>
         </tr>
+         {% else %}
+        <tr>
+            <td colspan="5">No expenses found.</td>
+        </tr>
         {% endfor %}
     </table>
     <p>Total: {{ "%.2f"|format(total) }} {{ currency }}</p>
