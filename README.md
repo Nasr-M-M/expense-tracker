@@ -1,4 +1,5 @@
 # Expense Tracker
+![Expense Tracker web page](screenshots/home.png)
 
 A personal expense tracker built with Python. It has a command-line version and a web version that share the same SQLite database.
 
