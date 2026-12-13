@@ -31,17 +31,16 @@ A personal expense tracker built with Python. It has a command-line version and 
 python main.py
 ```
 
-
 ## How to run the web app
 ```
-pip install flask
+pip install -r requirements.txt
 python app.py
 ```
 Then open http://127.0.0.1:5000
 
 ## How to run tests
 ```
-pip install pytest
+pip install -r requirements.txt
 python -m pytest
 ```
 
