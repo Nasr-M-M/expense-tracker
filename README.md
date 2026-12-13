@@ -1,5 +1,7 @@
 # Expense Tracker
 
+![Tests](https://github.com/Nasr-M-M/expense-tracker/actions/workflows/tests.yml/badge.svg)
+
 <img src="screenshots/home.png" alt="Expense Tracker web page" width="700">
 
 A personal expense tracker built with Python. It has a command-line version and a web version (Flask) that share the same SQLite database.
