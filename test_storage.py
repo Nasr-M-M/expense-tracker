@@ -1,5 +1,5 @@
 import os
-
+import pytest
 import storage
 
 storage.DB_NAME = "test_expenses.db"
@@ -216,5 +216,21 @@ def test_search_expenses():
 
     result = storage.search_expenses(category="food", month="2025-01")
     assert result == []
+
+    os.remove("test_expenses.db")
+
+def test_users():
+    if os.path.exists("test_expenses.db"):
+        os.remove("test_expenses.db")
+
+    storage.init_db()
+    storage.create_user("nasser", "secret123")
+
+    assert storage.verify_user("nasser", "secret123") is not None
+    assert storage.verify_user("nasser", "wrong") is None
+    assert storage.verify_user("nobody", "secret123") is None
+
+    with pytest.raises(ValueError):
+        storage.create_user("nasser", "secret123")
 
     os.remove("test_expenses.db")

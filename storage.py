@@ -1,5 +1,5 @@
 import sqlite3
-
+from werkzeug.security import check_password_hash, generate_password_hash
 from models import Expense
 
 DB_NAME = "expenses.db"
@@ -16,6 +16,13 @@ def init_db():
             category TEXT NOT NULL,
             description TEXT NOT NULL,
             date TEXT NOT NULL
+        )
+    """)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL
         )
     """)
     conn.commit()
@@ -180,3 +187,34 @@ def search_expenses(category=None, month=None):
     conn.close()
 
     return [Expense(r[1], r[2], r[3], r[4], r[0]) for r in rows]
+
+def create_user(username, password):
+    password_hash = generate_password_hash(password)
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+            (username, password_hash),
+        )
+        conn.commit()
+    except sqlite3.IntegrityError:
+        raise ValueError("Username already taken.")
+    finally:
+        conn.close()
+
+
+def verify_user(username, password):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT id, password_hash FROM users WHERE username = ?", (username,)
+    )
+    row = cursor.fetchone()
+    conn.close()
+
+    if row is None:
+        return None
+    if check_password_hash(row[1], password):
+        return row[0]
+    return None
