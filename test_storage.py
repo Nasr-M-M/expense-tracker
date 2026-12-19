@@ -219,6 +219,7 @@ def test_search_expenses():
 
     os.remove("test_expenses.db")
 
+
 def test_users():
     if os.path.exists("test_expenses.db"):
         os.remove("test_expenses.db")
@@ -232,5 +233,9 @@ def test_users():
 
     with pytest.raises(ValueError):
         storage.create_user("nasser", "secret123")
+
+    assert storage.verify_user("  NASSER ", "secret123") is not None
+    with pytest.raises(ValueError):
+        storage.create_user("Nasser ", "x")
 
     os.remove("test_expenses.db")

@@ -188,7 +188,13 @@ def search_expenses(category=None, month=None):
 
     return [Expense(r[1], r[2], r[3], r[4], r[0]) for r in rows]
 
+
+def normalize_username(username):
+    return username.strip().lower()
+
+
 def create_user(username, password):
+    username = normalize_username(username)
     password_hash = generate_password_hash(password)
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
@@ -205,6 +211,7 @@ def create_user(username, password):
 
 
 def verify_user(username, password):
+    username = normalize_username(username)
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     cursor.execute(
